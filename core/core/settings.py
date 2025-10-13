@@ -152,4 +152,10 @@ Q_CLUSTER = {
 
 from decouple import config
 
-OPENAI_API_KEY = config('OPENAI_API_KEY')
+
+from dotenv import load_dotenv
+import os
+
+load_dotenv()  # Carrega o .env automaticamente
+
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")

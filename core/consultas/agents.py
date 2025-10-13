@@ -10,9 +10,15 @@ from abc import abstractmethod
 from langchain_core.prompts import ChatPromptTemplate
 from prompts.prompts import SUMMARY_PROMPT, PSI_PROMPT, EVALUATION_PROMPT
 from pydantic import BaseModel, Field
+from dotenv import load_dotenv
+import os
+
+load_dotenv()  # garante que variáveis do .env sejam carregadas
+openai_api_key = os.getenv("OPENAI_API_KEY")
+
 
 class BaseAgent:
-    llm = ChatOpenAI(model_name='gpt-4.1-mini', temperature=0.7, openai_api_key=settings.OPENAI_API_KEY)
+    llm = ChatOpenAI(model_name='gpt-4.1-mini', temperature=0.7, openai_api_key=openai_api_key)
     language: str = 'pt-br'
     audience: str = 'Psicologos e pacientes'
 
@@ -66,7 +72,7 @@ class RAGContext:
         self.chunk_size = chunk_size
         self.chunk_overlap = chunk_overlap
 
-        self.embeddings = OpenAIEmbeddings(api_key=settings.OPENAI_API_KEY)
+        self.embeddings = OpenAIEmbeddings(api_key=openai_api_key)
         self.splitter = RecursiveCharacterTextSplitter(
             chunk_size=self.chunk_size,
             chunk_overlap=self.chunk_overlap
@@ -74,7 +80,7 @@ class RAGContext:
         self.chat = ChatOpenAI(
             model_name='gpt-4.1-mini',
             temperature=0.7,
-            openai_api_key=settings.OPENAI_API_KEY
+            openai_api_key=openai_api_key
         )
     
     def train(self, docs, paciente_id):
